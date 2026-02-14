@@ -1,0 +1,3 @@
+#LWP-Cookies-2.0
+Set-Cookie3: AEC="AQTF6Hxpm35_83STuIDB-qYapCJPJLRMKLC1uu6IeTl9cfbGV1DVJxbUtA"; path="/"; domain=".google.com"; path_spec; domain_dot; secure; expires="2024-11-15 04:30:44Z"; HttpOnly=None; SameSite=lax; version=0
+Set-Cookie3: NID="514=kG9sp7aDlm5x1FDypBLC_BWu2MXF4H_K9zIhJP21MXsstSGDpsZlIelZGppKlQrxw0QSbeas81CFVYEZuO8EXbObN_9aifeEv871qgM1iwQSF5U30lJ7dRDan_Wn3R7EY5TRUFLT2wOtaFztNK9lXNfNBpRTs77ruVU-j9fa740"; path="/"; domain=".google.com"; path_spec; domain_dot; expires="2024-11-18 04:30:44Z"; HttpOnly=None; version=0

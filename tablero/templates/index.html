@@ -1,0 +1,235 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Marca Empleadora</title>
+    
+    <!-- iCheck -->
+    <link href="{% static 'vendors/iCheck/skins/flat/green.css' %}" rel="stylesheet">
+	  <!-- bootstrap-progressbar -->
+    <link href="{% static 'vendors/bootstrap-progressbar/css/bootstrap-progressbar-3.3.4.min.css' %}" rel="stylesheet">
+    <!-- Custom Theme Style -->
+    <link href="{% static 'build/css/custom.min.css' %}" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    
+    <style>
+      body{
+        background-color: #F7F7F7;
+        color: #73879C;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>{{webScraping.nombre}}</h1>
+      <div class="row">
+        <div class="tile_count">
+          <div class="col-md-2 col-sm-4  tile_stats_count">
+            <span class="count_top"><i class="fa fa-star"></i> Marca empleadora</span>
+            <div class="count green">{{indicador}}</div>
+            <!-- <span class="count_bottom"><i class="green">4% </i> From last Week</span> -->
+          </div>
+          <div class="col-md-2 col-sm-4  tile_stats_count">
+            <span class="count_top"><i class="fa fa-users"></i> Número de vacantes</span>
+            <div class="count">{{vacante.vacantes}}</div>
+            {% if vacante.promedio == 'superior' %}
+              <span class="count_bottom"><i class="green"><i class="fa fa-sort-up"></i>{{vacante.porcentaje}}% </i> Superior al promedio</span>
+            {% elif vacante.promedio == 'inferior' %}
+              <span class="count_bottom"><i class="red"><i class="fa fa-sort-down"></i>{{vacante.porcentaje}}% </i> Inferior al promedio</span>
+            {% else %}
+            <span class="count_bottom"><i class="green">{{vacante.porcentaje}}% </i> Igual al promedio</span>
+            {% endif %}
+          </div>
+          <div class="col-md-2 col-sm-4  tile_stats_count">
+            <span class="count_top"><i class="fa fa-building"></i> Ambiente de trabajo</span>
+            <div class="count">{{ambienteTrabajo.ambienteTrabajo}}</div>
+            {% if ambienteTrabajo.promedio == 'superior' %}
+              <span class="count_bottom"><i class="green"><i class="fa fa-sort-up"></i>{{ambienteTrabajo.porcentaje}}% </i> Superior al promedio</span>
+            {% elif ambienteTrabajo.promedio == 'inferior' %}
+              <span class="count_bottom"><i class="red"><i class="fa fa-sort-down"></i>{{ambienteTrabajo.porcentaje}}% </i> Inferior al promedio</span>
+            {% else %}
+            <span class="count_bottom">Igual al promedio</span>
+            {% endif %}
+          </div>
+          <div class="col-md-2 col-sm-4  tile_stats_count">
+            <span class="count_top"><i class="fa fa-handshake"></i> Salario y prestaciones</span>
+            <div class="count">{{salarioPrestaciones.salarioPrestaciones}}</div>
+            {% if salarioPrestaciones.promedio == 'superior' %}
+              <span class="count_bottom"><i class="green"><i class="fa fa-sort-up"></i>{{salarioPrestaciones.porcentaje}}% </i> Superior al promedio</span>
+            {% elif salarioPrestaciones.promedio == 'inferior' %}
+              <span class="count_bottom"><i class="red"><i class="fa fa-sort-down"></i>{{salarioPrestaciones.porcentaje}}% </i> Inferior al promedio</span>
+            {% else %}
+              <span class="count_bottom">Igual al promedio</span>
+            {% endif %}
+          </div>
+          <div class="col-md-2 col-sm-4  tile_stats_count">
+            <span class="count_top"><i class="fa fa-chart-line"></i> Oportunidades de carrera</span>
+            <div class="count">{{oportunidadesCarrera.oportunidadesCarrera}}</div>
+            {% if oportunidadesCarrera.promedio == 'superior' %}
+              <span class="count_bottom"><i class="green"><i class="fa fa-sort-up"></i>{{oportunidadesCarrera.porcentaje}}% </i> Superior al promedio</span>
+            {% elif oportunidadesCarrera.promedio == 'inferior' %}
+              <span class="count_bottom"><i class="red"><i class="fa fa-sort-down"></i>{{oportunidadesCarrera.porcentaje}}% </i> Inferior al promedio</span>
+            {% else %}
+              <span class="count_bottom">Igual al promedio</span>
+            {% endif %}
+          </div>
+          <div class="col-md-2 col-sm-4  tile_stats_count">
+            <span class="count_top"><i class="fa fa-user-tie"></i> Director general</span>
+            <div class="count">{{directorGeneral.directorGeneral}}</div>
+            {% if directorGeneral.promedio == 'superior' %}
+              <span class="count_bottom"><i class="green"><i class="fa fa-sort-up"></i>{{directorGeneral.porcentaje}}% </i> Superior al promedio</span>
+            {% elif directorGeneral.promedio == 'inferior' %}
+              <span class="count_bottom"><i class="red"><i class="fa fa-sort-down"></i>{{directorGeneral.porcentaje}}% </i> Inferior al promedio</span>
+            {% else %}
+              <span class="count_bottom">Igual al promedio</span>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+        
+      <div class="row">
+        <div class="col-md-4 col-sm-4 ">
+          <div class="x_panel tile fixed_height_320">
+            <div class="x_title">
+              <h5>Evaluación general</h5>
+              <div class="clearfix"></div>
+            </div>
+            <div class="x_content">
+              <h6>{{computrabajo.evaluaciones}} Evaluaciones</h6>
+
+              <div class="widget_summary">
+                <div class="w_left col-md-1 col-sm-1">
+                  <span>5</span>
+                </div>
+                <div class="w_center col-md-9 col-sm-9">
+                  <div class="progress">
+                    <div class="progress-bar bg-green" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: {{computrabajo.porCinco}}%;"></div>
+                  </div>
+                </div>
+                <div class="w_right col-md-2 col-sm-2">
+                  <span>{{computrabajo.porCinco}}%</span>
+                </div>
+                <div class="clearfix"></div>
+              </div>
+
+              <div class="widget_summary">
+                <div class="w_left col-md-1 col-sm-1">
+                  <span>4</span>
+                </div>
+                <div class="w_center col-md-9 col-sm-9">
+                  <div class="progress">
+                    <div class="progress-bar bg-green" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: {{computrabajo.porCuatro}}%;"></div>
+                  </div>
+                </div>
+                <div class="w_right col-md-2 col-sm-2">
+                  <span>{{computrabajo.porCuatro}}%</span>
+                </div>
+                <div class="clearfix"></div>
+              </div>
+
+              <div class="widget_summary">
+                <div class="w_left col-md-1 col-sm-1">
+                  <span>3</span>
+                </div>
+                <div class="w_center col-md-9 col-sm-9">
+                  <div class="progress">
+                    <div class="progress-bar bg-green" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: {{computrabajo.porTres}}%;"></div>
+                  </div>
+                </div>
+                <div class="w_right col-md-2 col-sm-2">
+                  <span>{{computrabajo.porTres}}%</span>
+                </div>
+                <div class="clearfix"></div>
+              </div>
+
+              <div class="widget_summary">
+                <div class="w_left col-md-1 col-sm-1">
+                  <span>2</span>
+                </div>
+                <div class="w_center col-md-9 col-sm-9">
+                  <div class="progress">
+                    <div class="progress-bar bg-green" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: {{computrabajo.porDos}}%;"></div>
+                  </div>
+                </div>
+                <div class="w_right col-md-2 col-sm-2">
+                  <span>{{computrabajo.porDos}}%</span>
+                </div>
+                <div class="clearfix"></div>
+              </div>
+
+              <div class="widget_summary">
+                <div class="w_left col-md-1 col-sm-1">
+                  <span>1</span>
+                </div>
+                <div class="w_center col-md-9 col-sm-9">
+                  <div class="progress">
+                    <div class="progress-bar bg-green" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: {{computrabajo.porUna}}%;"></div>
+                  </div>
+                </div>
+                <div class="w_right col-md-2 col-sm-2">
+                  <span>{{computrabajo.porUna}}%</span>
+                </div>
+                <div class="clearfix"></div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 col-sm-4 ">
+          <div class="x_panel tile fixed_height_320 overflow_hidden">
+            <div class="x_title">
+              <h5>Distribución de Seguidores</h5>
+              <div class="clearfix"></div>
+            </div>
+            <div class="x_content">
+              <canvas class="canvasDoughnut" height="190" width="190" style="margin: 5px 10px 10px 0"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 col-sm-4 ">
+          <div class="x_panel tile fixed_height_320 overflow_hidden">
+            <div class="x_title">
+              <h6>Acerca de {{webScraping.nombre}}</h6>
+              <div class="clearfix"></div>
+            </div>
+            <div class="x_content">
+              <p>{{webScraping.acercaDe}}</p>
+            </div>
+          </div>
+        </div>
+                    
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-md-6 text-center">
+          <a href="{% url 'viewTablero' empresaAnterior %}"><i class="fa fa-arrow-left"></i></a>
+        </div>
+        <div class="col-md-6 text-center">
+          <a href="{% url 'viewTablero' empresaSiguiente %}"><i class="fa fa-arrow-right"></i></a>
+        </div>
+      </div>      
+    </div>
+    
+    <!-- Bootstrap -->
+    <script src="{% static 'vendors/bootstrap/dist/js/bootstrap.bundle.min.js' %}"></script>
+    <!-- Chart.js -->
+    <!-- <script src="{% static 'vendors/Chart.js/dist/Chart.min.js' %}"></script> -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      var porcentajeInstagram = {{porcentajeInstagram}};
+      var porcentajeFacebook = {{porcentajeFacebook}};
+      var porcentajeComputrabajo = {{porcentajeComputrabajo}};
+    </script>
+    <script src="{% static 'build/js/canvas.js' %}"></script>
+  </body>
+</html>
